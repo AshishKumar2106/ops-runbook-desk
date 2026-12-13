@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A private, offline workspace for finding ERP support runbooks and recording an incident."><title>Ops Runbook Desk</title><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="corpus.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="brand"><span class="glyph" aria-hidden="true">∷</span> Runbook<span>Desk</span></div><nav aria-label="Page sections"><a href="#find">Search</a><a href="#worksheet">Worksheet</a><a href="#library">Library</a></nav><div class="offline"><span></span> Local workspace</div></header>
+<main>
+<section id="find" class="hero">
+  <div class="eyebrow"><span>01</span> OPERATIONS FIELD DESK</div>
+  <h1>Find the runbook.<br><i>Record the fix.</i></h1>
+  <p>Triage routine ERP incidents using source-backed steps. Search sample runbooks, pin evidence, and export a shift handoff.</p>
+  <form id="search-form"><label class="sr" for="query">Describe the issue or paste the error</label><div class="searchbar"><span aria-hidden="true">⌕</span><input id="query" name="query" placeholder="Describe the issue or paste the error…" maxlength="400" autocomplete="off" required><button class="primary" type="submit">Find evidence <span aria-hidden="true">↗</span></button></div></form>
+  <div class="suggest" aria-label="Example queries"><span>TRY</span><button type="button" data-query="CSV import has duplicate lot and depot rows">Duplicate CSV rows</button><button type="button" data-query="Dashboard total differs from filtered report">Mismatched totals</button><button type="button" data-query="Transaction is stuck pending approval">Pending approval</button></div>
+</section>
+<section class="desk" aria-label="Investigation workspace">
+  <section class="evidence" aria-labelledby="evidence-title">
+    <div class="section-title"><div><div class="eyebrow"><span>02</span> INVESTIGATE</div><h2 id="evidence-title">Runbook evidence</h2></div><div class="badge">SOURCE FIRST</div></div>
+    <div id="result-status" role="status" aria-live="polite"></div><div id="results" class="results"><div class="empty"><span aria-hidden="true">⌕</span><strong>Ready to investigate</strong><p>Start with an error or pick an example. Every result shows where its guidance came from.</p></div></div>
+  </section>
+  <aside id="worksheet" aria-labelledby="worksheet-title">
+    <div class="section-title"><div><div class="eyebrow"><span>03</span> DOCUMENT</div><h2 id="worksheet-title">Incident worksheet</h2></div></div>
+    <p class="fine">Stays in this browser when storage is available. Use redacted references, not personal data or credentials.</p>
+    <div class="worksheet-grid"><label>Reference<input id="reference" placeholder="e.g. OPS-DESK-104" maxlength="80"></label><label>Next owner<input id="owner" placeholder="e.g. Reporting owner" maxlength="120"></label></div>
+    <label>One-line summary<input id="summary" placeholder="Expected vs. actual" maxlength="200"></label>
+    <label>Notes<textarea id="notes" rows="4" placeholder="Symptoms, last good run, checks completed…" maxlength="10000"></textarea></label>
+    <fieldset><legend>Shift handoff checklist</legend><div id="checklist"></div></fieldset>
+    <div class="pins"><h3>Pinned evidence</h3><ul id="pins"></ul></div>
+    <div class="worksheet-actions"><button type="button" id="download" class="primary">Export .md</button><button type="button" id="clear" class="quiet">Clear worksheet</button></div><small id="worksheet-status" class="fine" role="status" aria-live="polite"></small>
+  </aside>
+</section>
+<section id="library"><div class="section-title"><div><div class="eyebrow"><span>04</span> BROWSE</div><h2>Source library</h2></div><div class="badge">6 SAMPLE RUNBOOKS</div></div><p class="fine">Original fictional ERP scenarios. Adapt them to your organisation before use.</p><div id="library-list"></div></section>
+</main>
+<dialog id="source-dialog"><div class="source-head"><div><div class="eyebrow">FULL SOURCE · LINE NUMBERS</div><h2 id="source-title">Runbook</h2></div><form method="dialog"><button type="submit" class="quiet">Close</button></form></div><div id="source-lines"></div></dialog>
+<dialog id="reset-dialog"><form method="dialog"><h2>Clear your worksheet?</h2><p class="fine">This removes its notes, checklist and pinned evidence from this browser. Export first if you need a copy.</p><div class="worksheet-actions"><button type="submit" value="cancel" class="quiet">Cancel</button><button type="submit" value="clear" class="primary">Clear worksheet</button></div></form></dialog>
+<footer>Ops Runbook Desk <span>Offline · No AI · No calls to external services</span></footer>
+</body></html>

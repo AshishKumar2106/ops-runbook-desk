@@ -1,0 +1,7 @@
+{
+  "name":"ops-runbook-desk",
+  "version":"1.0.0",
+  "private":true,
+  "engines":{"node":">=18"},
+  "scripts":{"build":"node scripts/build-corpus.cjs","test":"node scripts/build-corpus.cjs --check && node --test tests/*.test.cjs"}
+}
